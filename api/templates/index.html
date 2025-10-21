@@ -1,0 +1,90 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delicious Bites - Order Now</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    {% comment %} <link rel="stylesheet" href="styles.css"> {% endcomment %}
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+    {% comment %} <script src="{% static 'script.js' %}"></script> {% endcomment %}
+
+</head>
+<body class="bg-light">
+    <header class="bg-primary text-white text-center py-4">
+        <h1>🍽️ Delicious Bites </h1>
+        <p>Welcome! Browse our menu and place your order.</p>
+    </header>
+
+    <div class="container my-4">
+        <!-- Table Selection -->
+        <div class="mb-4">
+            <label for="table-select" class="form-label">Select Your Table:</label>
+            <select id="table-select" class="form-select">
+                <option value="">Choose...</option>
+            </select>
+        </div>
+
+        <!-- Menu Section -->
+        <div class="row">
+            <div class="col-md-8">
+                <h2>Our Menu</h2>
+
+                <!-- Refresh Menu Button -->
+                <div class="d-flex justify-content-end mb-3">
+                    <button id="refresh-btn" class="btn btn-outline-secondary">🔄 Refresh Menu</button>
+                </div>
+
+                <!-- Menu Categories -->
+                <div id="menu-categories" class="mb-3">
+                    <button class="btn btn-outline-primary me-2 category-btn active" data-category="all">All</button>
+                </div>
+
+                <!-- Menu Grid -->
+                <div id="menu-grid" class="row">
+                    <!-- Menu items will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Cart Sidebar -->
+            <div class="col-md-4">
+                <div class="card sticky-top">
+                    <div class="card-header bg-success text-white">
+                        <h5>Your Cart</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul id="cart-list" class="list-group mb-3"></ul>
+                        <p id="cart-total">Total: $0.00</p>
+                        <button id="place-order-btn" class="btn btn-success w-100" disabled>Place Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Confirmation Modal -->
+        <div class="modal fade" id="order-modal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Order Placed!</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p>Your order has been placed. Status: Pending. We'll update you soon!</p>
+                        <p id="order-details"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white text-center py-3">
+        <p>&copy; 2023 Delicious Bites. Contact us at info@deliciousbites.com</p>
+    </footer>
+
+    <script src="/static/script.js?v=3"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    {% comment %} <script src="script.js"></script> {% endcomment %}
+</body>
+</html>
